@@ -7,16 +7,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.1.0'
-      - run: gradle jar
-        working-directory: GlitchArmor
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GlitchArmor
-          path: GlitchArmor/build/libs/*.jar
+
+      - name: Show repo layout
+        run: |
+          echo "Gradle files found:"
+          find . -name "build.gradle.kts" -o -name "settings.gradle.kts"
+          echo "Top-level contents:"
+          ls -la
+
+      - name: Build
+        run: |
+          FILE=$(find . -name build.gradle.kts | head -1)
+          if [ -z "$FILE" ]; then
+            echo "ERROR: build.gradle.kts is not in the repo. Re-upload the GlitchArmor folder."
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "Building in $DIR"
+          cd "$DIR"
+          gradle jar
+
+      - uses:
