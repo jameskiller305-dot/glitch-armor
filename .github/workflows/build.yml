@@ -14,8 +14,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.1.0'
-      - run: gradle jar
+            - run: gradle jar
+        working-directory: GlitchArmor
       - uses: actions/upload-artifact@v4
         with:
           name: GlitchArmor
-          path: build/libs/*.jar
+          path: GlitchArmor/build/libs/*.jar
