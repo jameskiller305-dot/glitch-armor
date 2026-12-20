@@ -1,0 +1,64 @@
+# ---------------- Glitch Armor config ----------------
+
+# Cooldowns in seconds
+cooldowns:
+  scan: 35
+  shift: 45
+  dash: 25
+  coord: 30
+  overload: 120
+
+# Animated "glitching" armor model (cycles the armor texture frames for nearby viewers).
+# Only changes what viewers SEE - the real item in the inventory is never modified.
+animation:
+  enabled: true
+  interval-ticks: 4      # must be an even number (task runs every 2 ticks)
+  view-distance: 48
+  animate-self: false    # experimental: also animate your own armor in third person
+
+# Helmet
+helmet:
+  passive-radius: 15
+scan:
+  radius: 50
+  duration-ticks: 100    # 5 seconds
+
+# Chestplate
+chestplate:
+  passive-chance: 0.20
+  passive-reduction: 0.40
+shift:
+  immunity-ticks: 60
+  shockwave-radius: 6.0
+  shockwave-strength: 1.7
+
+# Leggings
+leggings:
+  fall-damage-multiplier: 0.30
+dash:
+  speed: 1.3
+  ticks: 8
+  damage: 6.0
+
+# Boots
+boots:
+  anti-knockback-chance: 0.25
+  dodge-chance: 0.10
+coord:
+  max-distance: 8.0
+
+# Full set
+overload:
+  duration-seconds: 12
+  shockwave-radius: 10.0
+  shockwave-strength: 2.2
+  shockwave-damage: 5.0
+  corruption-ticks: 60
+
+# Optional: send the resource pack automatically on join.
+# Host GlitchArmor-ResourcePack.zip somewhere and put the direct link + SHA-1 here.
+resource-pack:
+  url: ""
+  sha1: ""
+  force: false
+  prompt: "Glitch Armor textures"

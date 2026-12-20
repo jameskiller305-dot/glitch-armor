@@ -1,0 +1,17 @@
+name: GlitchArmor
+version: '1.0.0'
+main: dev.glitch.armor.GlitchArmorPlugin
+api-version: '26.1'
+description: The Glitch Armor set - Wear the Error. Become the Corruption.
+commands:
+  glitch:
+    description: Glitch Armor admin and ability command
+    usage: /glitch <give|cast|reload>
+    permission: glitcharmor.use
+permissions:
+  glitcharmor.use:
+    default: true
+  glitcharmor.give:
+    default: op
+  glitcharmor.reload:
+    default: op
